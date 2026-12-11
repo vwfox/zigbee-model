@@ -1,0 +1,28 @@
+{
+  "name": "zigbee-model",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ecore model of Zigbee devices: hand-written capability metamodel plus a catalog generated from zigbee-herdsman-converters",
+  "scripts": {
+    "catalog": "node --experimental-strip-types --no-warnings src/main.ts",
+    "verify": "node --experimental-strip-types --no-warnings src/verify.ts",
+    "zcl": "node --experimental-strip-types --no-warnings src/zcl-import.ts",
+    "zcl-check": "node --experimental-strip-types --no-warnings src/zcl-check.ts",
+    "test": "node --experimental-strip-types --no-warnings --test test/codec.test.ts"
+  },
+  "dependencies": {
+    "@emfts/core": "file:../EMFTs/emfts",
+    "typescript": "file:../EMFTs/emfts-codegen/node_modules/typescript",
+    "@ddsr/model": "file:vendor/ddsr-model-1.0.0.tgz",
+    "@ddsr/client": "file:vendor/ddsr-client-1.0.0.tgz",
+    "@ddsr/telemetry": "file:vendor/ddsr-telemetry-1.0.0.tgz",
+    "@ddsr/transport-mqtt": "file:vendor/ddsr-transport-mqtt-1.0.0.tgz"
+  },
+  "overrides": {
+    "@emfts/core": "$@emfts/core",
+    "@ddsr/model": "$@ddsr/model",
+    "@ddsr/client": "$@ddsr/client",
+    "@ddsr/telemetry": "$@ddsr/telemetry"
+  }
+}

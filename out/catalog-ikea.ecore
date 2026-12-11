@@ -1,0 +1,1783 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmlns:xmi="http://www.omg.org/XMI" xmi:version="2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="ikea" nsURI="urn:zigbee-model:catalog:ikea" nsPrefix="zc_ikea">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+    <details key="documentation" value="Generated from zigbee-herdsman-converters by src/main.ts. Do not edit; regenerate instead."/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="AddCustomClusterManuSpecificIkeaUnknown" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addCustomClusterManuSpecificIkeaUnknown"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;colorTemp&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Identify" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="identify"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Identify"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1545G12" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1545G12"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, globe, opal, 980 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WS opal 980lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WS opal 980lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E27 WS�opal 980lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;color&quot;:{&quot;modes&quot;:[&quot;xy&quot;,&quot;hs&quot;]},&quot;colorTemp&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+    <eSuperTypes href="zigbee.ecore#//Color"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2109G6" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_2 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2109G6"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, color/white spectrum, globe, opal, 800/806/810 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E26 CWS globe 800lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 CWS globe 806lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E26 CWS globe 810lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E27 CWS globe 806lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1546G12" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1546G12"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, globe, clear, 950 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WS clear 950lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WS clear 950lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E27 WS�clear 950lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_3" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1623G12" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1623G12"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E27, white, globe, opal, 1000 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 opal 1000lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E27 W opal 1000lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2103G5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2103G5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, warm white, globe, 806/810 lumen"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E26 WW globe 800lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WW globe 806lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E26 WW globe 810lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E27 WW globe 806lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2008G3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2008G3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26, warm white, globe, clear, 250 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE26WWglobeclear250lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2102G3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2102G3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, warm white, globe, clear, 440/450/470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WW G95 CL 470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WW G95 CL 450lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E26 WW G95 CL 440lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E26 WW G95 CL 470lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1936G5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1936G5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, globe, opal, 440/450/470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbG125E27WSopal470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbG125E26WSopal450lm"/>
+      <details key="zigbeeModel.2" value="TRADFRIbulbG125E26WSopal470lm"/>
+      <details key="zigbeeModel.3" value="TRADFRIbulbG125E26WSopal440lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2003G10" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2003G10"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/27, white spectrum, globe, opal, 1055/1100/1160 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE27WSglobeopal1055lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbE26WSglobeopal1100lm"/>
+      <details key="zigbeeModel.2" value="TRADFRIbulbE26WSglobeopal1160lm"/>
+      <details key="zigbeeModel.3" value="TRADFRIbulbE26WSglobeopal1055lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2004G8" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2004G8"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, globe, clear, 800/806/810 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE26WSglobeclear800lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbE27WSglobeclear806lm"/>
+      <details key="zigbeeModel.2" value="TRADFRIbulbE26WSglobeclear806lm"/>
+      <details key="zigbeeModel.3" value="TRADFRIbulbE26WSglobeclear810lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1937T5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1937T5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, T120 cylinder, opal, 440/450/470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 opal 470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E27 W opal 470lm"/>
+      <details key="zigbeeModel.2" value="TRADFRIbulbT120E27WSopal470lm"/>
+      <details key="zigbeeModel.3" value="TRADFRIbulbT120E26WSopal450lm"/>
+      <details key="zigbeeModel.4" value="TRADFRIbulbT120E26WSopal470lm"/>
+      <details key="zigbeeModel.5" value="TRADFRI bulb E26 WS opal 440lm"/>
+      <details key="zigbeeModel.6" value="TRADFRIbulbT120E26WSopal440lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1842G3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1842G3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, warm white, globe, clear, 250 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WW clear 250lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WW clear 250lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_4" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;turnsOffAtBrightness1&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1934G3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_4 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1934G3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, warm white, globe, clear, 250 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE27WWclear250lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbE26WWclear250lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1622G12" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1622G12"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26, white, globe, opal, 1000 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E26 opal 1000lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 W opal 1000lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_5" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;color&quot;:true,&quot;colorTemp&quot;:true,&quot;turnsOffAtBrightness1&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+    <eSuperTypes href="zigbee.ecore#//Color"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1924G9" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_5 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1924G9"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, color/white spectrum, globe, opal, 800/806/810 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E26 CWS 800lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E27 CWS 806lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E26 CWS 806lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E26 CWS 810lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1732G11" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1732G11"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, globe, opal, 1000 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WS opal 1000lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WS opal 1000lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1836G9" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_4 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1836G9"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, warm white, globe, opal, 806 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WW 806lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WW 806lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1736G9" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1736G9"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/E27, white spectrum, globe, clear, 806 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WS clear 806lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WS clear 806lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2201G8" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2201G8"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26/27, white spectrum, globe, opal, 1055/1100/1160 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 WS globe 1055lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 WS globe 1055lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E26 WS globe 1100lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E26 WS globe 1160lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2006R9" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2006R9"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E26, white spectrum, PAR38 downlight, clear, 900 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbPAR38WS900lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2035G10" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2035G10"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb B22, white spectrum, globe, opal, 1055 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbB22WSglobeopal1055lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_6" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;color&quot;:true,&quot;colorTemp&quot;:{&quot;range&quot;:[153,500],&quot;viaColor&quot;:true}}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+    <eSuperTypes href="zigbee.ecore#//Color"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1624G9" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_6 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1624G9"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17/E26/E27, color/white spectrum, globe, opal, 600 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E27 CWS opal 600lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E26 CWS opal 600lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E14 CWS opal 600lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E12 CWS opal 600lm"/>
+      <details key="zigbeeModel.4" value="TRADFRI bulb E27 C/WS opal 600"/>
+      <details key="zigbeeModel.5" value="TRADFRI bulb E17 CWS opal 600lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2107C4" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2107C4"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E14, white spectrum, candle, opal, 470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 WS candle 470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 WS candle 450lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1536G5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1536G5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14, white spectrum, globe, opal, 400 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 WS opal 400lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 WS opal 400lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1835C6" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1835C6"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17, white spectrum, candle, opal, 450/470/440 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 WS 470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 WS 450lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E17 WS 440lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb E17 WS candle 440lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2101G4" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2101G4"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14, white spectrum, globe, opal, 450/470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 WS globe 470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 WS globe 450lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1733G7" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1733G7"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E14, white spectrum, globe, opal, 600 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 WS opal 600lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1649C5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1649C5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17, white, candle, opal, 400 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 W op/ch 400lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 W op/ch 400lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E17 W op/ch 400lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2002G5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2002G5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E14/E12/E17, white spectrum, globe, clear, 440/470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE14WSglobeopal470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbE12WSglobeopal470lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E17 WS globe 440lm"/>
+      <details key="zigbeeModel.3" value="TRADFRIbulbE17WSglobeopal470lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1738G7" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1738G7"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E17, white spectrum, globe, opal, 600 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E12 WS opal 600lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E17 WS opal 600lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1925G6" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_5 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1925G6"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17, color/white spectrum, globe, opal, 440/450/470 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 CWS 470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 CWS 450lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E17 CWS 440lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1935C3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1935C3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17, warm white, candle, clear, 250 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE14WWclear250lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbE12WWclear250lm"/>
+      <details key="zigbeeModel.2" value="TRADFRIbulbE17WWclear250lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2009C3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2009C3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12, warm white, candle, clear, 250 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE12WWcandleclear250lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1949C5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1949C5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17, white spectrum, candle, opal, 450/470/440 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRIbulbE14WScandleopal470lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbE12WScandleopal450lm"/>
+      <details key="zigbeeModel.2" value="TRADFRIbulbE17WScandleopal440lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2111G6" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_2 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2111G6"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb E12/E14/E17, color/white spectrum, globe, opal, 800/806/810 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb E14 CWS globe 806lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb E12 CWS globe 800lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb E17 CWS globe 810lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2104R3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2104R3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, warm white, 345/380 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb GU10 WW 345lm"/>
+      <details key="zigbeeModel.1" value="TRADFRI bulb GU10 WW 345lm"/>
+      <details key="zigbeeModel.2" value="\u001TRADFRI bulb GU10 WW 345lm"/>
+      <details key="zigbeeModel.3" value="TRADFRI bulb GU10 WW 345lm8"/>
+      <details key="zigbeeModel.4" value="TRADFRI bulb GU10 WW 380lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1537R6_LED1739R5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1537R6/LED1739R5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, white spectrum, 400 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb GU10 WS 400lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1650R5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1650R5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, white, 400 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb GU10 W 400lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1837R5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1837R5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, warm white, 400 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb GU10 WW 400lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED1923R5" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_6 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED1923R5"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, color/white spectrum, 380 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb GU10 CWS 380lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2005R5_LED2106R3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2005R5/LED2106R3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, white spectrum, 345/380 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI_bulb_GU10_WS_345lm"/>
+      <details key="zigbeeModel.1" value="TRADFRIbulbGU10WS345lm"/>
+      <details key="zigbeeModel.2" value="TRADFRI bulb GU10 WS 345lm"/>
+      <details key="zigbeeModel.3" value="TRADFRIbulbGU10WS380lm"/>
+      <details key="zigbeeModel.4" value="TRADFRI bulb GU10 WS 380lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_7" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;color&quot;:true,&quot;colorTemp&quot;:{&quot;range&quot;:[250,454],&quot;viaColor&quot;:true}}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+    <eSuperTypes href="zigbee.ecore#//Color"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LED2110R3" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_7 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="LED2110R3"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI bulb GU10, color/white spectrum, 345 lm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI bulb GU10 CWS 345lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T1820" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T1820"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="LEPTITER recessed spot light, white spectrum"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="LEPTITER Recessed spot light"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T2037" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T2037"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="STOFTMOLN ceiling/wall lamp, warm white, 37 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="STOFTMOLN ceiling/wall lamp WW37"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T2035" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T2035"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="STOFTMOLN ceiling/wall lamp, warm white, 24 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="STOFTMOLN ceiling/wall lamp WW24"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T2105" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T2105"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="STOFTMOLN ceiling/wall lamp, warm white, 10 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="STOFTMOLN ceiling/wall lamp WW10"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T2106" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T2106"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="STOFTMOLN ceiling/wall lamp, warm white, 15 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="STOFTMOLN ceiling/wall lamp WW15"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L2208" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L2208"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="JETSTROM ceiling light panel, white spectrum, 100x40 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="JETSTROM 40100"/>
+      <details key="zigbeeModel.1" value="JETSTROM 40100 NA"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L2207" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L2207"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="JETSTROM ceiling light panel, white spectrum, 60x60 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="JETSTROM 6060"/>
+      <details key="zigbeeModel.1" value="JETSTROM 6060 JP"/>
+      <details key="zigbeeModel.2" value="JETSTROM 6060 NA"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_8" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;color&quot;:true,&quot;colorTemp&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+    <eSuperTypes href="zigbee.ecore#//Color"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L2205" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_8 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L2205"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="JETSTROM wall light panel, color/white spectrum, 30x30 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="JETSTROM 3030 wall"/>
+      <details key="zigbeeModel.1" value="JETSTROM 3030 NA wall"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L2206" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_8 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L2206"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="JETSTROM ceiling light panel, color/white spectrum, 30x30 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="JETSTROM 3030 ceiling"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L1530" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L1530"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="JORMLIEN door light panel, white spectrum, 40x80 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="JORMLIEN door WS 40x80"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaLight_9" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaLight"/>
+      <details key="arguments" value="[{&quot;colorTemp&quot;:true,&quot;turnsOffAtBrightness1&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L1527" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_9 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L1527"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="FLOALT light panel, white spectrum, 30x30 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="FLOALT panel WS 30x30"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L1529" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_9 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L1529"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="FLOALT light panel, white spectrum, 60x60 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="FLOALT panel WS 60x60"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L1528" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_9 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L1528"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="FLOALT light panel, white spectrum, 30x90 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="FLOALT panel WS 30x90"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L1531" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L1531"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="SURTE door light panel, white spectrum, 38x64 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="SURTE door WS 38x64"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T1828" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T1828"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="GUNNARP light panel, round"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="GUNNARP panel round"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T1829" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T1829"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="GUNNARP light panel, 40x40 cm"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="GUNNARP panel 40*40"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T2011" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T2011"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="OSVALLA panel round"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI Light Engine"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="_90504044" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="90504044"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="NYMANE pendant lamp"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="NYMANE PENDANT"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="T2030" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_4 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="T2030"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="PILSKOTT pendant lamp, warm white"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="Pendant lamp WW"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Light" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="light"/>
+      <details key="arguments" value="[{&quot;color&quot;:{&quot;applyRedFix&quot;:false,&quot;enhancedHue&quot;:false,&quot;modes&quot;:[&quot;xy&quot;,&quot;hs&quot;]},&quot;colorTemp&quot;:{&quot;range&quot;:[153,555]},&quot;levelConfig&quot;:{&quot;features&quot;:[&quot;on_off_transition_time&quot;,&quot;execute_if_off&quot;,&quot;current_level_startup&quot;]},&quot;turnsOffAtBrightness1&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+    <eSuperTypes href="zigbee.ecore#//Color"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="KAJPLATS_CWS" eSuperTypes="#//Light #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="KAJPLATS_CWS"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="KAJPLATS bulb, color/white spectrum (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="KAJPLATS E27 CWS globe 1055lm"/>
+      <details key="zigbeeModel.1" value="KAJPLATS E14 CWS globe 806lm"/>
+      <details key="zigbeeModel.2" value="KAJPLATS GU10 CWS 575lm"/>
+      <details key="zigbeeModel.3" value="KAJPLATS E26 CWS globe 1100lm"/>
+      <details key="zigbeeModel.4" value="KAJPLATS E12 CWS globe 800lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Light_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="light"/>
+      <details key="arguments" value="[{&quot;colorTemp&quot;:{&quot;range&quot;:[153,454]},&quot;levelConfig&quot;:{&quot;features&quot;:[&quot;on_off_transition_time&quot;,&quot;execute_if_off&quot;,&quot;current_level_startup&quot;]},&quot;turnsOffAtBrightness1&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Light"/>
+    <eSuperTypes href="zigbee.ecore#//ColorTemperature"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="KAJPLATS_WS" eSuperTypes="#//Light_2 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="KAJPLATS_WS"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="KAJPLATS bulb, white spectrum (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="KAJPLATS E27 WS globe 470lm"/>
+      <details key="zigbeeModel.1" value="KAJPLATS E27 WS globe 1055lm"/>
+      <details key="zigbeeModel.2" value="KAJPLATS GU10 WS 575lm"/>
+      <details key="zigbeeModel.3" value="KAJPLATS E27 WS globe 1521lm"/>
+      <details key="zigbeeModel.4" value="KAJPLATS E14 WS globe 806lm"/>
+      <details key="zigbeeModel.5" value="KAJPLATS E26 WS globe 450lm"/>
+      <details key="zigbeeModel.6" value="KAJPLATS E26 WS globe 1100lm"/>
+      <details key="zigbeeModel.7" value="KAJPLATS E26 WS globe 1600lm"/>
+      <details key="zigbeeModel.8" value="KAJPLATS E12 WS globe 800lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="KAJPLATS_WS_clear" eSuperTypes="#//Light_2 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="KAJPLATS_WS_clear"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="KAJPLATS bulb, white spectrum, clear (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="KAJPLATS E14 WS B38 CL 470lm"/>
+      <details key="zigbeeModel.1" value="KAJPLATS E27 WS G95 clear 806lm"/>
+      <details key="zigbeeModel.2" value="KAJPLATS E27 806lm 95mm smart WS"/>
+      <details key="zigbeeModel.3" value="KAJPLATS E27 WS G60 clear 470lm"/>
+      <details key="zigbeeModel.4" value="KAJPLATS E27 470lm smart WS"/>
+      <details key="zigbeeModel.5" value="KAJPLATS E12 WS B38 CL 450lm"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2499" eSuperTypes="#//Light #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2499"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="VARMBLIXT table/wall lamp, color/white spectrum, 180 lm (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="VARMBLIXT table/wall lamp"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="G2015" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_3 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="G2015"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="PILSKOTT floor lamp, warm white"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="Floor lamp WW"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="L2112" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_8 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="L2112"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="ORMANAS LED strip"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="ORMANAS LED Strip"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ICPSHC24_10EU_IL_1_ICPSHC24_10EU_IL_2" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_4 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="ICPSHC24-10EU-IL-1/ICPSHC24-10EU-IL-2"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI LED driver, 10 w"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI transformer 10W"/>
+      <details key="zigbeeModel.1" value="TRADFRI Driver 10W"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ICPSHC24_30EU_IL_1_ICPSHC24_10EU_IL_2" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_4 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="ICPSHC24-30EU-IL-1/ICPSHC24-10EU-IL-2"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI LED driver, 30 w"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI transformer 30W"/>
+      <details key="zigbeeModel.1" value="TRADFRI Driver 30W"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ICPSHC24_30_IL44_1" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaLight_4 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="ICPSHC24-30-IL44-1"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="SILVERGLANS LED driver, 30 w, IP44"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="SILVERGLANS IP44 LED driver"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OnOff" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="onOff"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//OnOff"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E160x_E170x_E190x" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//OnOff #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E160x/E170x/E190x"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI control outlet"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI control outlet"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1836" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//OnOff #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1836"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="ASKVADER on/off switch"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="ASKVADER on/off switch"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IasZoneAlarm" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="iasZoneAlarm"/>
+      <details key="arguments" value="[{&quot;zoneAttributes&quot;:[&quot;alarm_1&quot;],&quot;zoneType&quot;:&quot;water_leak&quot;}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//IasZone"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1842" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//OnOff #//IasZoneAlarm #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1842"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="KNYCKLAN electronic dishwasher shut-off unit"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="KNYCKLAN receiver"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AddCustomClusterManuSpecificIkeaSmartPlug" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addCustomClusterManuSpecificIkeaSmartPlug"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ChildLock" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="binary"/>
+      <details key="arguments" value="[{&quot;attribute&quot;:{&quot;ID&quot;:0,&quot;type&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.DataType.BOOLEAN&quot;}},&quot;cluster&quot;:&quot;manuSpecificIkeaSmartPlug&quot;,&quot;description&quot;:&quot;Enables/disables physical input on the device.&quot;,&quot;entityCategory&quot;:&quot;config&quot;,&quot;name&quot;:&quot;child_lock&quot;,&quot;valueOff&quot;:[&quot;UNLOCK&quot;,0],&quot;valueOn&quot;:[&quot;LOCK&quot;,1],&quot;zigbeeCommandOptions&quot;:{&quot;manufacturerCode&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.ManufacturerCode.IKEA_OF_SWEDEN&quot;}}}]"/>
+      <details key="via" value="ikea.smartPlugChildLock"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ZclAttribute"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="childLock">
+      <eAnnotations source="zigbee.attribute">
+        <details key="name" value="child_lock"/>
+        <details key="via" value="ikea.smartPlugChildLock"/>
+        <details key="cluster" value="manuSpecificIkeaSmartPlug"/>
+        <details key="attribute" value="{&quot;ID&quot;:0,&quot;type&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.DataType.BOOLEAN&quot;}}"/>
+        <details key="valueOn" value="[&quot;LOCK&quot;,1]"/>
+        <details key="valueOff" value="[&quot;UNLOCK&quot;,0]"/>
+        <details key="entityCategory" value="config"/>
+        <details key="description" value="Enables/disables physical input on the device."/>
+      </eAnnotations>
+      <eType xsi:type="ecore:EDataType" href="http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LedEnable" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="binary"/>
+      <details key="arguments" value="[{&quot;attribute&quot;:{&quot;ID&quot;:1,&quot;type&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.DataType.BOOLEAN&quot;}},&quot;cluster&quot;:&quot;manuSpecificIkeaSmartPlug&quot;,&quot;description&quot;:&quot;Enables/disables the led on the device.&quot;,&quot;entityCategory&quot;:&quot;config&quot;,&quot;name&quot;:&quot;led_enable&quot;,&quot;valueOff&quot;:[&quot;FALSE&quot;,0],&quot;valueOn&quot;:[&quot;TRUE&quot;,1],&quot;zigbeeCommandOptions&quot;:{&quot;manufacturerCode&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.ManufacturerCode.IKEA_OF_SWEDEN&quot;}}}]"/>
+      <details key="via" value="ikea.smartPlugLedEnable"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ZclAttribute"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ledEnable">
+      <eAnnotations source="zigbee.attribute">
+        <details key="name" value="led_enable"/>
+        <details key="via" value="ikea.smartPlugLedEnable"/>
+        <details key="cluster" value="manuSpecificIkeaSmartPlug"/>
+        <details key="attribute" value="{&quot;ID&quot;:1,&quot;type&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.DataType.BOOLEAN&quot;}}"/>
+        <details key="valueOn" value="[&quot;TRUE&quot;,1]"/>
+        <details key="valueOff" value="[&quot;FALSE&quot;,0]"/>
+        <details key="entityCategory" value="config"/>
+        <details key="description" value="Enables/disables the led on the device."/>
+      </eAnnotations>
+      <eType xsi:type="ecore:EDataType" href="http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E22x4" eSuperTypes="#//AddCustomClusterManuSpecificIkeaSmartPlug #//AddCustomClusterManuSpecificIkeaUnknown #//OnOff #//ChildLock #//LedEnable #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E22x4"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRETAKT smart plug"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRETAKT Smart plug"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ElectricityMeter" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="electricityMeter"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ElectricityMeter"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E22xx" eSuperTypes="#//AddCustomClusterManuSpecificIkeaSmartPlug #//AddCustomClusterManuSpecificIkeaUnknown #//OnOff #//ChildLock #//LedEnable #//Identify #//ElectricityMeter">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E22xx"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="INSPELNING smart plug"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="INSPELNING Smart plug"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2435_E2491" eSuperTypes="#//OnOff #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2435/E2491"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TOFSMYGGA/GRILLPLATS smart plug (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="GRILLPLATS Plug "/>
+      <details key="zigbeeModel.1" value="GRILLPLATS Plug"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DeviceEndpoints" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="deviceEndpoints"/>
+      <details key="arguments" value="[{&quot;endpoints&quot;:{&quot;1&quot;:1,&quot;2&quot;:2}}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OnOff_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="onOff"/>
+      <details key="arguments" value="[{&quot;endpointNames&quot;:[&quot;1&quot;,&quot;2&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//OnOff"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2435_NA" eSuperTypes="#//DeviceEndpoints #//OnOff_2 #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2435-NA"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TOFSMYGGA 2-gang outdoor plug (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TOFSMYGGA plug outdoor"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaConfigureGenPollCtrl" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaConfigureGenPollCtrl"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="WindowCovering" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="windowCovering"/>
+      <details key="arguments" value="[{&quot;controls&quot;:[&quot;lift&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//WindowCovering"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaBattery" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaBattery"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Battery"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1757" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaConfigureGenPollCtrl #//WindowCovering #//Identify #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1757"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="FYRTUR roller blind, block-out"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="FYRTUR block-out roller blind"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1926" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaConfigureGenPollCtrl #//WindowCovering #//Identify #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1926"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="KADRILJ roller blind"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="KADRILJ roller blind"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2102" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaConfigureGenPollCtrl #//WindowCovering #//Identify #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2102"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="PRAKTLYSING cellular blind"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="PRAKTLYSING cellular blind"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2103" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaConfigureGenPollCtrl #//WindowCovering #//Identify #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2103"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TREDANSEN cellular blind, block-out"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TREDANSEN block-out cellul blind"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AddCustomClusterManuSpecificIkeaAirPurifier" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addCustomClusterManuSpecificIkeaAirPurifier"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Fan"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaAirPurifier" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaAirPurifier"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Fan"/>
+    <eSuperTypes href="zigbee.ecore#//AirQuality"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2007" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//AddCustomClusterManuSpecificIkeaAirPurifier #//IkeaAirPurifier #//Identify">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2007"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="STARKVIND air purifier"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="STARKVIND Air purifier"/>
+      <details key="zigbeeModel.1" value="STARKVIND Air purifier table"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LinkQuality" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="linkQuality"/>
+      <details key="arguments" value="[{&quot;reporting&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1746" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//Identify #//LinkQuality">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1746"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI signal repeater"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI signal repeater"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Identify_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="identify"/>
+      <details key="arguments" value="[{&quot;isSleepy&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Identify"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsLevelCtrl" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsLevelCtrl"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;brightness_move_up&quot;,&quot;brightness_move_down&quot;,&quot;brightness_stop&quot;,&quot;brightness_move_to_level&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Battery" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="battery"/>
+      <details key="arguments" value="[{&quot;dontDividePercentage&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Battery"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ICTC_G_1" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//Identify_2 #//CommandsLevelCtrl #//Battery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="ICTC-G-1"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI wireless dimmer"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI wireless dimmer"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AddIkeaGenScenesCluster" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addIkeaGenScenesCluster"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaConfigureRemote" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaConfigureRemote"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TradfriCommandsOnOff" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="tradfriCommandsOnOff"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TradfriCommandsLevelCtrl" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="tradfriCommandsLevelCtrl"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaArrowClick" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaArrowClick"/>
+      <details key="arguments" value="[{&quot;bind&quot;:false}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="HandleAppVersionReadRequest" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="handleAppVersionReadRequest"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1524_E1810" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//AddIkeaGenScenesCluster #//IkeaConfigureRemote #//Identify_2 #//TradfriCommandsOnOff #//TradfriCommandsLevelCtrl #//IkeaArrowClick #//IkeaBattery #//HandleAppVersionReadRequest">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1524/E1810"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI remote control"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI remote control"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Battery_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="battery"/>
+      <details key="arguments" value="[{&quot;voltage&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Battery"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsOnOff" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsOnOff"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;on&quot;,&quot;off&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsLevelCtrl_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsLevelCtrl"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;brightness_move_up&quot;,&quot;brightness_move_down&quot;,&quot;brightness_stop&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaBilresaDouble" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaBilresaDouble"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2489" eSuperTypes="#//AddIkeaGenScenesCluster #//Battery_2 #//Identify_2 #//CommandsOnOff #//CommandsLevelCtrl_2 #//IkeaBilresaDouble">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2489"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="BILRESA remote control with buttons (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="09B9"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsLevelCtrl_3" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsLevelCtrl"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;brightness_move_to_level&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2490" eSuperTypes="#//AddIkeaGenScenesCluster #//Battery_2 #//Identify_2 #//CommandsOnOff #//CommandsLevelCtrl_3 #//IkeaBilresaDouble">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2490"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="BILRESA remote control with scroll wheel (Matter)"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="09BA"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaConfigureStyrbar" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaConfigureStyrbar"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StyrbarCommandOn" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="styrbarCommandOn"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsOnOff_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsOnOff"/>
+      <details key="arguments" value="[{&quot;bind&quot;:false,&quot;commands&quot;:[&quot;off&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsLevelCtrl_4" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsLevelCtrl"/>
+      <details key="arguments" value="[{&quot;bind&quot;:false,&quot;commands&quot;:[&quot;brightness_move_up&quot;,&quot;brightness_move_down&quot;,&quot;brightness_stop&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaArrowClick_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaArrowClick"/>
+      <details key="arguments" value="[{&quot;bind&quot;:false,&quot;styrbar&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2001_E2002_E2313" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//AddIkeaGenScenesCluster #//IkeaConfigureStyrbar #//Identify_2 #//StyrbarCommandOn #//CommandsOnOff_2 #//CommandsLevelCtrl_4 #//IkeaArrowClick_2 #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2001/E2002/E2313"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="STYRBAR remote control"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="Remote Control N2"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1743" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaConfigureRemote #//Identify_2 #//CommandsOnOff #//CommandsLevelCtrl_2 #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1743"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI on/off switch"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI on/off switch"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1841" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//IkeaConfigureRemote #//Identify_2 #//CommandsOnOff #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1841"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="KNYCKLAN open/close water valve remote"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="KNYCKLAN Open/Close remote"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsLevelCtrl_5" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsLevelCtrl"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;brightness_move_up&quot;,&quot;brightness_stop&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1812" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//Identify_2 #//CommandsOnOff #//CommandsLevelCtrl_5 #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1812"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI shortcut button"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI SHORTCUT Button"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsOnOff_3" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsOnOff"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;toggle&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsLevelCtrl_6" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsLevelCtrl"/>
+      <details key="arguments" value="[{&quot;commands&quot;:[&quot;brightness_move_up&quot;,&quot;brightness_move_down&quot;,&quot;brightness_stop&quot;,&quot;brightness_step_up&quot;,&quot;brightness_step_down&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1744" eSuperTypes="#//Identify_2 #//CommandsOnOff_3 #//CommandsLevelCtrl_6 #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1744"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="SYMFONISK sound remote, gen 1"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="SYMFONISK Sound Controller"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CommandsWindowCovering" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="commandsWindowCovering"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1766" eSuperTypes="#//IkeaConfigureRemote #//Identify_2 #//CommandsWindowCovering #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1766"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI open/close remote"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI open/close remote"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AddCustomClusterTradfriButton" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addCustomClusterTradfriButton"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BindCluster" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="bindCluster"/>
+      <details key="arguments" value="[{&quot;cluster&quot;:&quot;genPollCtrl&quot;,&quot;clusterType&quot;:&quot;input&quot;}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DeviceEndpoints_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="deviceEndpoints"/>
+      <details key="arguments" value="[{&quot;endpoints&quot;:{&quot;1&quot;:2,&quot;2&quot;:3}}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaMediaCommands" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaMediaCommands"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaDotsClick" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaDotsClick"/>
+      <details key="arguments" value="[{&quot;dotsPrefix&quot;:true,&quot;endpointNames&quot;:[&quot;1&quot;,&quot;2&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Battery_3" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="battery"/>
+      <details key="arguments" value="[{&quot;voltage&quot;:true,&quot;voltageReporting&quot;:true}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Battery"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2123" eSuperTypes="#//AddCustomClusterTradfriButton #//BindCluster #//DeviceEndpoints_2 #//Identify_2 #//CommandsOnOff_3 #//IkeaMediaCommands #//IkeaDotsClick #//Battery_3">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2123"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="SYMFONISK sound remote, gen 2"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="SYMFONISK sound remote gen2"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2201" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//BindCluster #//Identify_2 #//CommandsOnOff #//CommandsLevelCtrl_2 #//Battery_3">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2201"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="RODRET wireless dimmer/power switch"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="RODRET Dimmer"/>
+      <details key="zigbeeModel.1" value="RODRET wireless dimmer"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaDotsClick_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaDotsClick"/>
+      <details key="arguments" value="[{&quot;endpointNames&quot;:[&quot;1&quot;,&quot;2&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ActionSource"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2213" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//AddCustomClusterTradfriButton #//BindCluster #//DeviceEndpoints #//Identify_2 #//IkeaDotsClick_2 #//Battery_3">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2213"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="SOMRIG shortcut button"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="SOMRIG shortcut button"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TradfriOccupancy" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="tradfriOccupancy"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Occupancy"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TradfriRequestedBrightness" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="tradfriRequestedBrightness"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E1525_E1745" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//TradfriOccupancy #//TradfriRequestedBrightness #//Identify_2 #//IkeaBattery">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E1525/E1745"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="TRADFRI motion sensor"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="TRADFRI motion sensor"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AddCustomClusterManuSpecificIkeaVocIndexMeasurement" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addCustomClusterManuSpecificIkeaVocIndexMeasurement"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DeviceAddCustomCluster" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="deviceAddCustomCluster"/>
+      <details key="arguments" value="[&quot;pm25Measurement&quot;,{&quot;ID&quot;:1066,&quot;attributes&quot;:{&quot;measuredValue&quot;:{&quot;ID&quot;:0,&quot;name&quot;:&quot;measuredValue&quot;,&quot;type&quot;:{&quot;$expr&quot;:&quot;zigbee_herdsman_1.Zcl.DataType.SINGLE_PREC&quot;},&quot;write&quot;:true}},&quot;commands&quot;:{},&quot;commandsResponse&quot;:{},&quot;name&quot;:&quot;pm25Measurement&quot;}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Temperature" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="temperature"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Temperature"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Humidity" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="humidity"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Humidity"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Pm25" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="pm25"/>
+      <details key="arguments" value="[{&quot;reporting&quot;:{&quot;change&quot;:2,&quot;max&quot;:&quot;2_MINUTES&quot;,&quot;min&quot;:&quot;1_MINUTE&quot;}}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//AirQuality"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IkeaVoc" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="ikeaVoc"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//AirQuality"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2112" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//AddCustomClusterManuSpecificIkeaVocIndexMeasurement #//DeviceAddCustomCluster #//Temperature #//Humidity #//Pm25 #//IkeaVoc">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2112"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="VINDSTYRKA air quality and humidity sensor"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="VINDSTYRKA"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AddCustomClusterManuSpecificIkeaMotionSensor" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="ikea"/>
+      <details key="function" value="addCustomClusterManuSpecificIkeaMotionSensor"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Occupancy" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="occupancy"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Occupancy"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Illuminance" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="illuminance"/>
+      <details key="arguments" value="[]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Illuminance"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="LuxValueKind">
+    <eLiterals name="always" literal="always"/>
+    <eLiterals name="onlyWhenDark" value="1" literal="only_when_dark"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LuxValue" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="enumLookup"/>
+      <details key="arguments" value="[{&quot;$175&quot;:{&quot;$expr&quot;:&quot;fzConvert(model, msg, publish, options, meta) {\n            return { lux_value: msg.data.onOnlyWhenDark ? \&quot;only_when_dark\&quot; : \&quot;always\&quot; };\n        }&quot;},&quot;attribute&quot;:&quot;onOnlyWhenDark&quot;,&quot;cluster&quot;:&quot;manuSpecificIkeaMotionSensor&quot;,&quot;description&quot;:&quot;Controls whether the motion sensor triggers at all times or only when illuminance is low.&quot;,&quot;label&quot;:&quot;Illuminance sensor threshold&quot;,&quot;lookup&quot;:{&quot;always&quot;:false,&quot;only_when_dark&quot;:true},&quot;name&quot;:&quot;lux_value&quot;,&quot;reporting&quot;:{&quot;change&quot;:1,&quot;max&quot;:{&quot;$expr&quot;:&quot;m.TIME_LOOKUP[\&quot;1_HOUR\&quot;]&quot;},&quot;min&quot;:0}}]"/>
+      <details key="via" value="ikea.ikeaMotionSensorTriggerMode"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ZclAttribute"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="luxValue" eType="#//LuxValueKind">
+      <eAnnotations source="zigbee.attribute">
+        <details key="name" value="lux_value"/>
+        <details key="via" value="ikea.ikeaMotionSensorTriggerMode"/>
+        <details key="cluster" value="manuSpecificIkeaMotionSensor"/>
+        <details key="attribute" value="onOnlyWhenDark"/>
+        <details key="reporting" value="{&quot;change&quot;:1,&quot;max&quot;:{&quot;$expr&quot;:&quot;m.TIME_LOOKUP[\&quot;1_HOUR\&quot;]&quot;},&quot;min&quot;:0}"/>
+        <details key="description" value="Controls whether the motion sensor triggers at all times or only when illuminance is low."/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Timer" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="numeric"/>
+      <details key="arguments" value="[{&quot;attribute&quot;:&quot;onTime&quot;,&quot;cluster&quot;:&quot;manuSpecificIkeaMotionSensor&quot;,&quot;description&quot;:&quot;How long bound devices remain on after motion is detected.&quot;,&quot;label&quot;:&quot;On duration&quot;,&quot;name&quot;:&quot;timer&quot;,&quot;reporting&quot;:{&quot;change&quot;:1,&quot;max&quot;:{&quot;$expr&quot;:&quot;m.TIME_LOOKUP[\&quot;1_HOUR\&quot;]&quot;},&quot;min&quot;:0},&quot;unit&quot;:&quot;s&quot;,&quot;valueMax&quot;:65534,&quot;valueMin&quot;:10,&quot;valueStep&quot;:10}]"/>
+      <details key="via" value="ikea.ikeaMotionSensorOnDuration"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//ZclAttribute"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="timer">
+      <eAnnotations source="zigbee.attribute">
+        <details key="name" value="timer"/>
+        <details key="via" value="ikea.ikeaMotionSensorOnDuration"/>
+        <details key="cluster" value="manuSpecificIkeaMotionSensor"/>
+        <details key="attribute" value="onTime"/>
+        <details key="unit" value="s"/>
+        <details key="valueMin" value="10"/>
+        <details key="valueMax" value="65534"/>
+        <details key="valueStep" value="10"/>
+        <details key="reporting" value="{&quot;change&quot;:1,&quot;max&quot;:{&quot;$expr&quot;:&quot;m.TIME_LOOKUP[\&quot;1_HOUR\&quot;]&quot;},&quot;min&quot;:0}"/>
+        <details key="description" value="How long bound devices remain on after motion is detected."/>
+      </eAnnotations>
+      <eType xsi:type="ecore:EDataType" href="http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2134" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//AddCustomClusterManuSpecificIkeaMotionSensor #//Occupancy #//Illuminance #//Identify_2 #//Battery_3 #//LuxValue #//Timer">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2134"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="VALLHORN wireless motion sensor"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="VALLHORN Wireless Motion Sensor"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BindCluster_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="bindCluster"/>
+      <details key="arguments" value="[{&quot;cluster&quot;:&quot;ssIasZone&quot;,&quot;clusterType&quot;:&quot;input&quot;,&quot;endpointNames&quot;:[&quot;2&quot;]}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IasZoneAlarm_2" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="iasZoneAlarm"/>
+      <details key="arguments" value="[{&quot;zoneAttributes&quot;:[&quot;alarm_1&quot;],&quot;zoneStatusReporting&quot;:true,&quot;zoneType&quot;:&quot;contact&quot;}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//IasZone"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2013" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//DeviceEndpoints #//BindCluster_2 #//IasZoneAlarm_2 #//Identify_2 #//Battery_3">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2013"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="PARASOLL door/window sensor"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="PARASOLL Door/Window Sensor"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BindCluster_3" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="bindCluster"/>
+      <details key="arguments" value="[{&quot;cluster&quot;:&quot;ssIasZone&quot;,&quot;clusterType&quot;:&quot;input&quot;}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//DeviceSetup"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IasZoneAlarm_3" abstract="true" interface="true">
+    <eAnnotations source="zigbee.extend">
+      <details key="module" value="modernExtend"/>
+      <details key="function" value="iasZoneAlarm"/>
+      <details key="arguments" value="[{&quot;zoneAttributes&quot;:[&quot;alarm_1&quot;],&quot;zoneStatusReporting&quot;:true,&quot;zoneType&quot;:&quot;water_leak&quot;}]"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//IasZone"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="E2202" eSuperTypes="#//AddCustomClusterManuSpecificIkeaUnknown #//BindCluster_3 #//IasZoneAlarm_3 #//Identify_2 #//Battery_3">
+    <eAnnotations source="zigbee.device">
+      <details key="model" value="E2202"/>
+      <details key="vendor" value="IKEA"/>
+      <details key="description" value="BADRING water leakage sensor"/>
+      <details key="source" value="ikea.js"/>
+      <details key="zigbeeModel.0" value="BADRING Water Leakage Sensor"/>
+    </eAnnotations>
+    <eSuperTypes href="zigbee.ecore#//Device"/>
+  </eClassifiers>
+</ecore:EPackage>

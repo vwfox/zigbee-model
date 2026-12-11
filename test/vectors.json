@@ -1,0 +1,507 @@
+[
+ {
+  "name": "on",
+  "frameType": "specific",
+  "direction": "clientToServer",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "on",
+  "payload": {},
+  "hex": "112a01",
+  "parsed": {}
+ },
+ {
+  "name": "moveToLevelWithOnOff",
+  "frameType": "specific",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genLevelCtrl",
+  "command": "moveToLevelWithOnOff",
+  "payload": {
+   "level": 254,
+   "transtime": 10
+  },
+  "hex": "012a04fe0a00",
+  "parsed": {
+   "level": 254,
+   "transtime": 10
+  }
+ },
+ {
+  "name": "moveToLevelWithOnOff with options",
+  "frameType": "specific",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genLevelCtrl",
+  "command": "moveToLevelWithOnOff",
+  "payload": {
+   "level": 1,
+   "transtime": 0,
+   "optionsMask": 1,
+   "optionsOverride": 1
+  },
+  "hex": "012a040100000101",
+  "parsed": {
+   "level": 1,
+   "transtime": 0,
+   "optionsMask": 1,
+   "optionsOverride": 1
+  }
+ },
+ {
+  "name": "moveToColorTemp",
+  "frameType": "specific",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "lightingColorCtrl",
+  "command": "moveToColorTemp",
+  "payload": {
+   "colortemp": 370,
+   "transtime": 5
+  },
+  "hex": "012a0a72010500",
+  "parsed": {
+   "colortemp": 370,
+   "transtime": 5
+  }
+ },
+ {
+  "name": "moveToColor",
+  "frameType": "specific",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "lightingColorCtrl",
+  "command": "moveToColor",
+  "payload": {
+   "colorx": 20000,
+   "colory": 21000,
+   "transtime": 5
+  },
+  "hex": "012a07204e08520500",
+  "parsed": {
+   "colorx": 20000,
+   "colory": 21000,
+   "transtime": 5
+  }
+ },
+ {
+  "name": "identify",
+  "frameType": "specific",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genIdentify",
+  "command": "identify",
+  "payload": {
+   "identifytime": 3
+  },
+  "hex": "012a000300",
+  "parsed": {
+   "identifytime": 3
+  }
+ },
+ {
+  "name": "read",
+  "frameType": "global",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "read",
+  "payload": [
+   {
+    "attrId": 0
+   },
+   {
+    "attrId": 16387
+   }
+  ],
+  "hex": "002a0000000340",
+  "parsed": [
+   {
+    "attrId": 0
+   },
+   {
+    "attrId": 16387
+   }
+  ]
+ },
+ {
+  "name": "readRsp uint8",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genLevelCtrl",
+  "command": "readRsp",
+  "payload": [
+   {
+    "attrId": 0,
+    "status": 0,
+    "dataType": 32,
+    "attrData": 200
+   }
+  ],
+  "hex": "182a0100000020c8",
+  "parsed": [
+   {
+    "attrId": 0,
+    "status": 0,
+    "dataType": 32,
+    "attrData": 200
+   }
+  ]
+ },
+ {
+  "name": "readRsp string and unsupported",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genBasic",
+  "command": "readRsp",
+  "payload": [
+   {
+    "attrId": 5,
+    "status": 0,
+    "dataType": 66,
+    "attrData": "TRADFRI bulb E14 WS globe 470lm"
+   },
+   {
+    "attrId": 16384,
+    "status": 134
+   }
+  ],
+  "hex": "182a01050000421f545241444652492062756c622045313420575320676c6f6265203437306c6d004086",
+  "parsed": [
+   {
+    "attrId": 5,
+    "status": 0,
+    "dataType": 66,
+    "attrData": "TRADFRI bulb E14 WS globe 470lm"
+   },
+   {
+    "attrId": 16384,
+    "status": 134
+   }
+  ]
+ },
+ {
+  "name": "report bool",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "report",
+  "payload": [
+   {
+    "attrId": 0,
+    "dataType": 16,
+    "attrData": 1
+   }
+  ],
+  "hex": "182a0a00001001",
+  "parsed": [
+   {
+    "attrId": 0,
+    "dataType": 16,
+    "attrData": 1
+   }
+  ]
+ },
+ {
+  "name": "report int16",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "msTemperatureMeasurement",
+  "command": "report",
+  "payload": [
+   {
+    "attrId": 0,
+    "dataType": 41,
+    "attrData": -150
+   }
+  ],
+  "hex": "182a0a0000296aff",
+  "parsed": [
+   {
+    "attrId": 0,
+    "dataType": 41,
+    "attrData": -150
+   }
+  ]
+ },
+ {
+  "name": "report float",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genAnalogInput",
+  "command": "report",
+  "payload": [
+   {
+    "attrId": 85,
+    "dataType": 57,
+    "attrData": 21.5
+   }
+  ],
+  "hex": "182a0a5500390000ac41",
+  "parsed": [
+   {
+    "attrId": 85,
+    "dataType": 57,
+    "attrData": 21.5
+   }
+  ]
+ },
+ {
+  "name": "report two attributes",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "lightingColorCtrl",
+  "command": "report",
+  "payload": [
+   {
+    "attrId": 3,
+    "dataType": 33,
+    "attrData": 24939
+   },
+   {
+    "attrId": 4,
+    "dataType": 33,
+    "attrData": 24701
+   }
+  ],
+  "hex": "182a0a0300216b610400217d60",
+  "parsed": [
+   {
+    "attrId": 3,
+    "dataType": 33,
+    "attrData": 24939
+   },
+   {
+    "attrId": 4,
+    "dataType": 33,
+    "attrData": 24701
+   }
+  ]
+ },
+ {
+  "name": "write",
+  "frameType": "global",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "write",
+  "payload": [
+   {
+    "attrId": 16385,
+    "dataType": 33,
+    "attrData": 600
+   }
+  ],
+  "hex": "002a020140215802",
+  "parsed": [
+   {
+    "attrId": 16385,
+    "dataType": 33,
+    "attrData": 600
+   }
+  ]
+ },
+ {
+  "name": "write manufacturer specific",
+  "frameType": "global",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": 4476,
+  "sequence": 42,
+  "cluster": "manuSpecificIkeaSmartPlug",
+  "command": "write",
+  "payload": [
+   {
+    "attrId": 0,
+    "dataType": 16,
+    "attrData": 1
+   }
+  ],
+  "hex": "047c112a0200001001",
+  "parsed": [
+   {
+    "attrId": 0,
+    "dataType": 16,
+    "attrData": 1
+   }
+  ]
+ },
+ {
+  "name": "writeRsp",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "writeRsp",
+  "payload": [
+   {
+    "status": 0
+   }
+  ],
+  "hex": "182a0400",
+  "parsed": [
+   {
+    "status": 0
+   }
+  ]
+ },
+ {
+  "name": "configReport",
+  "frameType": "global",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "configReport",
+  "payload": [
+   {
+    "direction": 0,
+    "attrId": 0,
+    "dataType": 16,
+    "minRepIntval": 0,
+    "maxRepIntval": 3600
+   }
+  ],
+  "hex": "002a06000000100000100e",
+  "parsed": [
+   {
+    "direction": 0,
+    "attrId": 0,
+    "dataType": 16,
+    "minRepIntval": 0,
+    "maxRepIntval": 3600
+   }
+  ]
+ },
+ {
+  "name": "configReport analog",
+  "frameType": "global",
+  "direction": "clientToServer",
+  "disableDefaultResponse": false,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genLevelCtrl",
+  "command": "configReport",
+  "payload": [
+   {
+    "direction": 0,
+    "attrId": 0,
+    "dataType": 32,
+    "minRepIntval": 1,
+    "maxRepIntval": 3600,
+    "repChange": 1
+   }
+  ],
+  "hex": "002a06000000200100100e01",
+  "parsed": [
+   {
+    "direction": 0,
+    "attrId": 0,
+    "dataType": 32,
+    "minRepIntval": 1,
+    "maxRepIntval": 3600,
+    "repChange": 1
+   }
+  ]
+ },
+ {
+  "name": "configReportRsp",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "configReportRsp",
+  "payload": [
+   {
+    "status": 0
+   }
+  ],
+  "hex": "182a0700",
+  "parsed": [
+   {
+    "status": 0
+   }
+  ]
+ },
+ {
+  "name": "defaultRsp",
+  "frameType": "global",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "genOnOff",
+  "command": "defaultRsp",
+  "payload": {
+   "cmdId": 1,
+   "statusCode": 0
+  },
+  "hex": "182a0b0100",
+  "parsed": {
+   "cmdId": 1,
+   "statusCode": 0
+  }
+ },
+ {
+  "name": "zone status change",
+  "frameType": "specific",
+  "direction": "serverToClient",
+  "disableDefaultResponse": true,
+  "manufacturerCode": null,
+  "sequence": 42,
+  "cluster": "ssIasZone",
+  "command": "statusChangeNotification",
+  "payload": {
+   "zonestatus": 1,
+   "extendedstatus": 0,
+   "zoneID": 0,
+   "delay": 0
+  },
+  "hex": "192a00010000000000",
+  "parsed": {
+   "zonestatus": 1,
+   "extendedstatus": 0,
+   "zoneID": 0,
+   "delay": 0
+  }
+ }
+]

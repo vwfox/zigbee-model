@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zigbee-Pairing</title>
+<style>
+  /* Plain page served by the Zigbee runtime at GET /; it only calls the runtime's own API. */
+  :root { --bg: #f5f6f8; --card: #fff; --fg: #1d2330; --muted: #677085; --line: #dde1e8; --accent: #2f6fdf; --ok: #1f9d55; --warn: #c27c0e; --bad: #c43d3d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171d; --card: #1d2129; --fg: #e6e9ef; --muted: #98a0b1; --line: #2d333d; --accent: #5b8ff0; --ok: #3cc47c; --warn: #e3a33a; --bad: #e66767; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .state { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.open { background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+  .big { font-size: 20px; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .buttons { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  select { font: inherit; padding: 9px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  .last { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--bg); }
+  .error { color: var(--bad); margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  tr.new td { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+  .ieee { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+  .tagedit { display: flex; gap: 6px; min-width: 200px; }
+  .tagedit input { flex: 1; min-width: 0; font: 13px ui-monospace, monospace; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  .tagedit button { padding: 6px 10px; font-size: 13px; }
+  .tagstate { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 12px; }
+  .tag { border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; color: var(--muted); }
+  .tag.carried { color: var(--ok); border-color: var(--ok); }
+  .tag.requested { color: var(--warn); border-color: var(--warn); }
+  ol { margin: 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  @media (max-width: 520px) { .hide-narrow { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Zigbee-Pairing</h1>
+
+  <section class="card">
+    <div class="state">
+      <span id="dot" class="dot"></span>
+      <span id="joinState" class="big">…</span>
+      <span id="countdown" class="muted"></span>
+    </div>
+    <div class="muted" id="netInfo"></div>
+    <div class="buttons">
+      <select id="seconds" aria-label="Dauer">
+        <option value="60">1 Minute</option>
+        <option value="180" selected>3 Minuten</option>
+        <option value="254">4 Minuten (max.)</option>
+      </select>
+      <button id="open" class="primary">Netz öffnen</button>
+      <button id="close">Schließen</button>
+    </div>
+    <div id="last" class="last" hidden></div>
+    <div id="error" class="error" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>So geht es (IKEA)</h2>
+    <ol>
+      <li>„Netz öffnen“ drücken.</li>
+      <li>Lampe: 6× aus- und einschalten, bis sie blinkt.<br>
+          Fernbedienung / Sensor: Pairing-Taste 4× drücken oder ca. 10 s halten.<br>
+          Steckdose: Reset-Loch ca. 5 s drücken.</li>
+      <li>Warten, bis unter „Letzter Beitritt“ <em>ready</em> steht. Das Gerät erscheint dann unten.</li>
+    </ol>
+    <p class="muted" style="margin:10px 0 0">Erkannt werden nur Geräte aus dem IKEA-Katalog.</p>
+  </section>
+
+  <section class="card">
+    <h2>Geräte im Netz (<span id="count">–</span>)</h2>
+    <table>
+      <thead><tr><th>Gerät</th><th class="hide-narrow">Hersteller</th><th class="num">LQI</th><th class="num">Batterie</th><th>DDSR-Tags</th></tr></thead>
+      <tbody id="devices"></tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0;font-size:13px">Tags mit Komma trennen, z. B. <code>wohnzimmer, taster</code>. Der Broker vergibt einen Tag sofort,
+      wenn es ihn gibt und er „selbst vergebbar“ ist (<span class="tag carried">vergeben</span>); sonst wartet er auf einen Admin
+      (<span class="tag requested">angefragt</span>), z. B. im Flow-Editor unter Models → Tags.</p>
+  </section>
+</main>
+
+<script>
+// Relative URLs: the page works under whatever host and port serves it.
+const $ = (id) => document.getElementById(id);
+let openUntil = null;
+let known = null;          // IEEE addresses seen on the first load
+const fresh = new Set();   // devices that joined while this page was open
+let allTags = {};          // DDSR tags by IEEE address (GET /tags)
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `${res.status} ${res.statusText}`);
+  return body;
+}
+
+function showError(error) {
+  $('error').hidden = !error;
+  $('error').textContent = error ? `Fehler: ${error.message || error}` : '';
+}
+
+function renderNetwork(state) {
+  openUntil = state.joinOpenUntil ? new Date(state.joinOpenUntil) : null;
+  $('netInfo').textContent = `Kanal ${state.channel ?? '–'} · PAN ${state.panId ?? '–'} · ${state.deviceCount ?? '–'} Geräte`;
+  $('last').hidden = !state.lastJoin;
+  $('last').innerHTML = state.lastJoin ? '<strong>Letzter Beitritt:</strong> ' : '';
+  if (state.lastJoin) $('last').append(state.lastJoin);
+  tick();
+}
+
+function tick() {
+  const left = openUntil ? Math.round((openUntil - Date.now()) / 1000) : 0;
+  const open = left > 0;
+  $('dot').className = open ? 'dot open' : 'dot';
+  $('joinState').textContent = open ? 'Offen für neue Geräte' : 'Geschlossen';
+  $('countdown').textContent = open ? `noch ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '';
+  $('close').disabled = !open;
+}
+
+function renderDevices(devices) {
+  const entries = Object.entries(devices);
+  if (known === null) known = new Set(entries.map(([, d]) => d.state?.ieeeAddress));
+  for (const [, d] of entries) if (!known.has(d.state?.ieeeAddress)) fresh.add(d.state?.ieeeAddress);
+  $('count').textContent = entries.length;
+  const rows = entries
+    .map(([name, d]) => ({ name, ...d.state, model: d.model }))
+    .sort((a, b) => (fresh.has(b.ieeeAddress) - fresh.has(a.ieeeAddress)) || String(a.modelId).localeCompare(String(b.modelId)));
+  const tbody = $('devices');
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    if (fresh.has(r.ieeeAddress)) tr.className = 'new';
+    const cell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; };
+    const first = cell(r.modelId || r.model || '?');
+    const ieee = document.createElement('div');
+    ieee.className = 'ieee';
+    ieee.textContent = r.ieeeAddress || r.name;
+    first.append(ieee);
+    tr.append(
+      first,
+      cell(r.manufacturerName || '–', 'hide-narrow'),
+      cell(r.linkquality ?? '–', 'num'),
+      cell(r.batteryPercentage != null ? `${r.batteryPercentage} %` : '–', 'num'),
+      tagCell(r.ieeeAddress, allTags[r.ieeeAddress] || []),
+    );
+    return tr;
+  }));
+}
+
+// The tag cell of a device is made once and kept, so the refresh every 3 s does not reset what the user types.
+const tagCells = new Map();
+function tagCell(ieee, tags) {
+  let td = tagCells.get(ieee);
+  if (!td) {
+    td = document.createElement('td');
+    td.innerHTML = '<div class="tagedit"><input placeholder="raum, gruppe"><button>Speichern</button></div><div class="tagstate"></div>';
+    const input = td.querySelector('input');
+    input.value = input.dataset.saved = tags.join(', ');
+    const save = () => saveTags(ieee, td);
+    td.querySelector('button').onclick = save;
+    input.onkeydown = (e) => { if (e.key === 'Enter') save(); };
+    tagCells.set(ieee, td);
+    loadTagState(ieee, td);
+  } else {
+    const input = td.querySelector('input');
+    if (document.activeElement !== input && input.value === input.dataset.saved) input.value = input.dataset.saved = tags.join(', ');
+  }
+  return td;
+}
+async function loadTagState(ieee, td) {
+  const el = td.querySelector('.tagstate');
+  try {
+    const s = await api(`devices/${encodeURIComponent(ieee)}/tags`);
+    const carried = new Map((s.carried || []).map((t) => [t.path, t.origin]));
+    const paths = [...new Set([...(s.asked || []), ...carried.keys()])].sort();
+    el.replaceChildren(...paths.map((p) => {
+      const span = document.createElement('span');
+      const state = carried.has(p) ? 'carried' : (s.requested || []).includes(p) ? 'requested' : '';
+      span.className = 'tag ' + state;
+      span.textContent = p;
+      span.title = state === 'carried' ? `vergeben (${carried.get(p)})` : state === 'requested' ? 'angefragt: ein Admin muss ihn annehmen' : 'gewünscht, der Broker hat noch nicht geantwortet';
+      return span;
+    }));
+  } catch (error) { el.textContent = error.message; }
+}
+async function saveTags(ieee, td) {
+  const input = td.querySelector('input');
+  const button = td.querySelector('button');
+  button.disabled = true;
+  try {
+    const r = await api(`devices/${encodeURIComponent(ieee)}/tags`, {
+      method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tags: input.value }),
+    });
+    input.value = input.dataset.saved = r.tags.join(', ');
+    td.querySelector('.tagstate').textContent = 'gespeichert, wird neu registriert …';
+    setTimeout(() => loadTagState(ieee, td), 5000);
+    showError(null);
+  } catch (error) { showError(error); }
+  button.disabled = false;
+}
+
+async function refresh() {
+  try {
+    const [network, devices, tags] = await Promise.all([api('network'), api('devices'), api('tags')]);
+    allTags = tags;
+    renderNetwork(network.state);
+    renderDevices(devices);
+    showError(null);
+  } catch (error) {
+    showError(error);
+  }
+}
+
+async function permitJoin(seconds) {
+  $('open').disabled = true;
+  try {
+    const answer = await api('network/permitJoin', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ seconds }),
+    });
+    renderNetwork(answer.state);
+    showError(null);
+  } catch (error) {
+    showError(error);
+  } finally {
+    $('open').disabled = false;
+  }
+}
+
+$('open').onclick = () => permitJoin(Number($('seconds').value));
+$('close').onclick = () => permitJoin(0);
+setInterval(tick, 1000);
+setInterval(refresh, 3000);
+refresh();
+</script>
+</body>
+</html>

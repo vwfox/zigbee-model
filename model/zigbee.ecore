@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="zigbee" nsURI="urn:zigbee-model:core:1.0" nsPrefix="zigbee">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+    <details key="documentation" value="Base metamodel for Zigbee devices. Capabilities are abstract interfaces; generated device classes in the catalog combine them through eSuperTypes. Behaviour is attached per capability at runtime (invocation and setting delegates), not generated."/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="Device" abstract="true">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="A Zigbee device in the network. Concrete device classes are generated into the catalog and inherit their capabilities through eSuperTypes."/></eAnnotations>
+    <eAnnotations source="zigbee.reporting"><details key="documentation" value="Reporting that is configured when a new device is interviewed, for every ZCL attribute a capability is bound to. An EAttribute can override single values with its own zigbee.reporting annotation. reportableChange is sent only for analog data types and is in raw ZCL units."/><details key="minimumInterval" value="10"/><details key="maximumInterval" value="3600"/><details key="reportableChange" value="1"/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ieeeAddress" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="IEEE 64-bit address, e.g. 0x000b57fffe140309."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="networkAddress" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="16-bit network address."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="friendlyName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Name given by the user."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="modelId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Model identifier the device reports (genBasic.modelId). Selects the device class in the catalog."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="manufacturerName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Manufacturer the device reports (genBasic.manufacturerName)."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="linkquality" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Last link quality indicator (LQI)."/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="LegacyDevice" abstract="true" eSuperTypes="#//Device">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="A device described by hand-written fromZigbee/toZigbee converters instead of building blocks. Its behaviour cannot be derived from the model yet."/></eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Capability" abstract="true" interface="true">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Root of all capabilities. A capability is a building block that contributes state (attributes) and behaviour (operations) to a device."/></eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OnOff" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Switchable output (cluster genOnOff)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="state" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="True when the output is on."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#genOnOff.onOff"/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="on">
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#genOnOff.on()"/></eAnnotations>
+    </eOperations>
+    <eOperations name="off">
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#genOnOff.off()"/></eAnnotations>
+    </eOperations>
+    <eOperations name="toggle">
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#genOnOff.toggle()"/></eAnnotations>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Level" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Dimmable output (cluster genLevelCtrl)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="brightness" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Brightness 0..254."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#genLevelCtrl.currentLevel"/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="moveToLevel">
+      <eAnnotations source="zigbee.zcl"><details key="parameters" value="level=level; transtime=transition*10"/><references href="zcl.xmi#genLevelCtrl.moveToLevelWithOnOff()"/></eAnnotations>
+      <eParameters name="level" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eParameters name="transition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ColorTemperature" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Tunable white (cluster lightingColorCtrl, color temperature)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="colorTemp" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Color temperature in mired."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#lightingColorCtrl.colorTemperature"/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="moveToColorTemp">
+      <eAnnotations source="zigbee.zcl"><details key="parameters" value="colortemp=mired; transtime=transition*10"/><references href="zcl.xmi#lightingColorCtrl.moveToColorTemp()"/></eAnnotations>
+      <eParameters name="mired" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eParameters name="transition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Color" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Full color (cluster lightingColorCtrl, xy / hue-saturation)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="colorX" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="CIE x."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:65535"/><references href="zcl.xmi#lightingColorCtrl.currentX"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="colorY" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="CIE y."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:65535"/><references href="zcl.xmi#lightingColorCtrl.currentY"/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="moveToColor">
+      <eAnnotations source="zigbee.zcl"><details key="parameters" value="colorx=x*65535; colory=y*65535; transtime=transition*10"/><references href="zcl.xmi#lightingColorCtrl.moveToColor()"/></eAnnotations>
+      <eParameters name="x" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+      <eParameters name="y" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+      <eParameters name="transition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Light" abstract="true" interface="true" eSuperTypes="#//OnOff #//Level">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="A light: switchable and dimmable."/></eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Identify" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Can identify itself, e.g. by blinking (cluster genIdentify)."/></eAnnotations>
+    <eOperations name="identify">
+      <eAnnotations source="zigbee.zcl"><details key="parameters" value="identifytime=seconds"/><references href="zcl.xmi#genIdentify.identify()"/></eAnnotations>
+      <eParameters name="seconds" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Battery" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Battery powered (cluster genPowerCfg)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="batteryPercentage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Remaining battery in percent."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:2"/><references href="zcl.xmi#genPowerCfg.batteryPercentageRemaining"/></eAnnotations>
+      <eAnnotations source="zigbee.reporting"><details key="minimumInterval" value="3600"/><details key="maximumInterval" value="43200"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="batteryVoltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Battery voltage in mV."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="multiply:100"/><references href="zcl.xmi#genPowerCfg.batteryVoltage"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ActionSource" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Emits user actions, e.g. button presses on a remote. Actions are events, not state."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="lastAction" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Most recent action, e.g. on, off, brightness_move_up."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="source" value="received commands; the action is the command name"/><references href="zcl.xmi#genOnOff.on()"/><references href="zcl.xmi#genOnOff.off()"/><references href="zcl.xmi#genOnOff.toggle()"/><references href="zcl.xmi#genLevelCtrl.move()"/><references href="zcl.xmi#genLevelCtrl.moveWithOnOff()"/><references href="zcl.xmi#genLevelCtrl.stop()"/><references href="zcl.xmi#genLevelCtrl.stopWithOnOff()"/><references href="zcl.xmi#genLevelCtrl.step()"/><references href="zcl.xmi#genLevelCtrl.stepWithOnOff()"/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="actions" eType="#//ActionEvent">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Every action of the device as it happens, one ActionEvent each. A stream that every receiver shares: it is subscribed to, not called."/></eAnnotations>
+      <eAnnotations source="ddsr"><details key="delivery" value="BROADCAST"/></eAnnotations>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ActionEvent">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="One user action of an ActionSource device, e.g. a button press on a remote. Sent when it happens; unlike lastAction, two equal actions in a row are two events."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="device" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="IEEE address of the device that sent the action."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="action" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="The action: the name of the received ZCL command, e.g. on, off, move, step."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cluster" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="ZCL cluster of the command, e.g. genOnOff, genLevelCtrl."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="endpoint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Endpoint of the device the command came from."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="time" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="When the runtime received the action."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="parameters" upperBound="-1" eType="#//ActionParameter" containment="true">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="The fields of the command, e.g. movemode and rate of move."/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ActionParameter">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="One field of the ZCL command behind an action, by its ZCL name."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="The value as text; numbers in decimal."/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="WindowCovering" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Blind or shade (cluster closuresWindowCovering)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="position" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Position 0..100 percent."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#closuresWindowCovering.currentPositionLiftPercentage"/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="open">
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#closuresWindowCovering.upOpen()"/></eAnnotations>
+    </eOperations>
+    <eOperations name="close">
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#closuresWindowCovering.downClose()"/></eAnnotations>
+    </eOperations>
+    <eOperations name="stop">
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#closuresWindowCovering.stop()"/></eAnnotations>
+    </eOperations>
+    <eOperations name="goToPosition">
+      <eAnnotations source="zigbee.zcl"><details key="parameters" value="percentageliftvalue=position"/><references href="zcl.xmi#closuresWindowCovering.goToLiftPercentage()"/></eAnnotations>
+      <eParameters name="position" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IasZone" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Security sensor such as a contact or water leak sensor (cluster ssIasZone)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="alarm" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="True while the zone reports an alarm, e.g. door open."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="bit:0"/><details key="parameter" value="zonestatus"/><references href="zcl.xmi#ssIasZone.zoneStatus"/><references href="zcl.xmi#ssIasZone.response.statusChangeNotification()"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tamper" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="True when the tamper switch is triggered."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="bit:2"/><details key="parameter" value="zonestatus"/><references href="zcl.xmi#ssIasZone.zoneStatus"/><references href="zcl.xmi#ssIasZone.response.statusChangeNotification()"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Occupancy" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Occupancy or motion sensor (cluster msOccupancySensing)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="occupancy" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="True while occupancy is detected."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="bit:0"/><references href="zcl.xmi#msOccupancySensing.occupancy"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Illuminance" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Light sensor (cluster msIlluminanceMeasurement)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="illuminance" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Illuminance in lux."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="lux"/><references href="zcl.xmi#msIlluminanceMeasurement.measuredValue"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Temperature" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Temperature sensor (cluster msTemperatureMeasurement)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="temperature" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Temperature in degree Celsius."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:100"/><references href="zcl.xmi#msTemperatureMeasurement.measuredValue"/></eAnnotations>
+      <eAnnotations source="zigbee.reporting"><details key="reportableChange" value="10"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Humidity" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Humidity sensor (cluster msRelativeHumidity)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="humidity" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Relative humidity in percent."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:100"/><references href="zcl.xmi#msRelativeHumidity.measuredValue"/></eAnnotations>
+      <eAnnotations source="zigbee.reporting"><details key="reportableChange" value="100"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ElectricityMeter" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Measures power and energy (clusters haElectricalMeasurement, seMetering)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="power" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Active power in W."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="multiplier-divisor"/><references href="zcl.xmi#haElectricalMeasurement.activePower"/><references href="zcl.xmi#haElectricalMeasurement.acPowerMultiplier"/><references href="zcl.xmi#haElectricalMeasurement.acPowerDivisor"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="energy" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Energy in kWh."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="multiplier-divisor"/><references href="zcl.xmi#seMetering.currentSummDelivered"/><references href="zcl.xmi#seMetering.multiplier"/><references href="zcl.xmi#seMetering.divisor"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="voltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Voltage in V."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="multiplier-divisor"/><references href="zcl.xmi#haElectricalMeasurement.rmsVoltage"/><references href="zcl.xmi#haElectricalMeasurement.acVoltageMultiplier"/><references href="zcl.xmi#haElectricalMeasurement.acVoltageDivisor"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="current" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Current in A."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="multiplier-divisor"/><references href="zcl.xmi#haElectricalMeasurement.rmsCurrent"/><references href="zcl.xmi#haElectricalMeasurement.acCurrentMultiplier"/><references href="zcl.xmi#haElectricalMeasurement.acCurrentDivisor"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DeviceSetup" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Contributes only setup to the device: bindings, reporting, endpoints or custom clusters. Adds no state of its own."/></eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ZclAttribute" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Contributes exactly one attribute that maps directly to a ZCL attribute (building blocks numeric, binary, enumLookup, text). Generated subclasses declare that single EAttribute; cluster, attribute id, unit, scale and range are in the zigbee.attribute annotation of the EAttribute. One generic delegate reads and writes all of them."/></eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Thermostat" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Heating or cooling control (cluster hvacThermostat)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="localTemperature" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Measured temperature in degree Celsius."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:100"/><references href="zcl.xmi#hvacThermostat.localTemp"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="heatingSetpoint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Target temperature for heating in degree Celsius."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="divide:100"/><references href="zcl.xmi#hvacThermostat.occupiedHeatingSetpoint"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="systemMode" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Operating mode, e.g. off, heat, cool, auto."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="lookup:0=off,1=auto,3=cool,4=heat,5=emergency_heating,6=precooling,7=fan_only,8=dry,9=sleep"/><references href="zcl.xmi#hvacThermostat.systemMode"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Pressure" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Air pressure sensor (cluster msPressureMeasurement)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="pressure" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Pressure in hPa."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#msPressureMeasurement.measuredValue"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AirQuality" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Air quality sensor: particulate matter, volatile organic compounds, CO2."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="pm25" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="PM2.5 in µg/m³."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><references href="zcl.xmi#pm25Measurement.measuredValue"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="voc" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="VOC index."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="co2" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="CO2 in ppm."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="multiply:1000000"/><references href="zcl.xmi#msCO2.measuredValue"/></eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Fan" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Fan or air purifier (cluster hvacFanCtrl or vendor clusters)."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fanMode" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Mode, e.g. off, auto, or a speed step."/></eAnnotations>
+      <eAnnotations source="zigbee.zcl"><details key="transform" value="lookup:0=off,1=low,2=medium,3=high,4=on,5=auto,6=smart"/><references href="zcl.xmi#hvacFanCtrl.fanMode"/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fanSpeed" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Current speed step."/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="setFanMode">
+      <eAnnotations source="zigbee.zcl"><details key="write" value="mode"/><details key="transform" value="lookup:0=off,1=low,2=medium,3=high,4=on,5=auto,6=smart"/><references href="zcl.xmi#hvacFanCtrl.fanMode"/></eAnnotations>
+      <eParameters name="mode" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UnmappedCapability" abstract="true" interface="true" eSuperTypes="#//Capability">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="A building block the base model does not know yet. The catalog keeps its name and arguments in the zigbee.extend annotation."/></eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Network">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="The Zigbee network of one coordinator. Offers pairing: permitJoin opens the network, a device that joins is interviewed (node and simple descriptors, genBasic), matched to a catalog class by its model id, bound and configured for reporting, and then offered like every other device."/></eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coordinatorIeeeAddress" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="IEEE address of the coordinator."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="panId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="16-bit PAN id."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="channel" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Radio channel 11..26."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="deviceCount" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Number of devices the runtime offers."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="joinOpenUntil" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="ISO time until which new devices can join; unset while the network is closed."/></eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="lastJoin" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" changeable="false">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Result of the most recent join: IEEE address, model id, catalog class and interview status."/></eAnnotations>
+    </eStructuralFeatures>
+    <eOperations name="permitJoin">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel"><details key="documentation" value="Opens the network for new devices. 0 closes it again; the maximum is 254 seconds."/></eAnnotations>
+      <eAnnotations source="zigbee.driver"><details key="call" value="permitJoin"/></eAnnotations>
+      <eParameters name="seconds" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+  </eClassifiers>
+</ecore:EPackage>
