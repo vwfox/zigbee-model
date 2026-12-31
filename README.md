@@ -108,3 +108,18 @@ after start and withdraws on shutdown; it retries every 30 s until the broker an
   one implementation per call), REST flavor `DDSR_ADVERTISE` + `/devices/<ieee>`.
 - Changing a contract's content without changing its version creates a second catalog entry with
   the same name and version.
+
+## In the portal
+
+`build-image.sh [--push]` builds `ghcr.io/vwfox/zigbee-model:<version>` for amd64 and arm64 on the
+Zigbee2MQTT image (zigbee-herdsman, serialport); the runtime's own packages (`container/package.json`)
+are pure JavaScript and installed on the build machine. The package is `apps/zigbee/zigbee.xmi` in
+vwfox/portal-catalog: the stick as `hostAccess` (setting `serialPort`), the data in the volume
+(`/data`: `coordinator_backup.json`, `devices.db`, `ddsr-tags.json`, `z2m/database.db`,
+`z2m/configuration.yaml`), the API behind the route `api` of the gateway (permission
+`zigbee.devices:use`).
+
+With `DDSR_TOKEN_URI` set (`src/runtime/portal.ts`) the runtime registers with a client-credentials
+token of its own client (`DDSR_CLIENT_ID`, secret in `DDSR_SECRET_FILE`), names that client as
+provider and puts a `BearerTokenScheme` (`DDSR_ISSUER`, `DDSR_AUDIENCE`) on every REST flavor.
+Without it nothing changes.

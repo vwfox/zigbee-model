@@ -1,0 +1,8 @@
+node_modules
+upstream
+test
+vendor
+container
+*.log
+*.bak*
+.git

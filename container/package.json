@@ -1,0 +1,19 @@
+{
+  "name": "zigbee-runtime-image",
+  "private": true,
+  "type": "module",
+  "description": "What the image adds to the Zigbee2MQTT image (zigbee-herdsman, serialport): installed by build-image.sh on the build machine, all pure JavaScript, copied into the image for every platform",
+  "dependencies": {
+    "@emfts/core": "0.3.0-next.6",
+    "@ddsr/model": "file:../vendor/ddsr-model-1.0.0.tgz",
+    "@ddsr/client": "file:../vendor/ddsr-client-1.0.0.tgz",
+    "@ddsr/telemetry": "file:../vendor/ddsr-telemetry-1.0.0.tgz",
+    "@ddsr/transport-mqtt": "file:../vendor/ddsr-transport-mqtt-1.0.0.tgz"
+  },
+  "overrides": {
+    "@emfts/core": "$@emfts/core",
+    "@ddsr/model": "$@ddsr/model",
+    "@ddsr/client": "$@ddsr/client",
+    "@ddsr/telemetry": "$@ddsr/telemetry"
+  }
+}

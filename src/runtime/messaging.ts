@@ -12,6 +12,7 @@
 import type { MessagingFlavor, MessagingOperationFlavor } from '@ddsr/model';
 import { toArray } from '@ddsr/client';
 import { MqttOperationServer, type OperationHandlers } from '@ddsr/transport-mqtt';
+import { hostname } from 'node:os';
 
 /** The values of one broadcast waiting to be sent, and the sender waiting for them. */
 interface Feed {
@@ -53,7 +54,8 @@ export class Broadcasts {
         }) as never;
       }
       const server = new MqttOperationServer(flavor, handlers, {
-        clientId: `${this.origin}-${id.replace(/[^A-Za-z0-9]+/g, '-')}-${process.pid}`,
+        // unique per host: in a container the pid is always 1, and two runtimes with one id push each other off the broker
+        clientId: `${this.origin}-${hostname()}-${id.replace(/[^A-Za-z0-9]+/g, '-')}-${process.pid}`,
         originLabel: this.origin,
         log: (m) => this.log(`messaging ${id}: ${m}`),
       });

@@ -35,6 +35,7 @@
  *   DDSR_MQTT       MQTT broker for BROADCAST operations (Gecko Messaging), e.g. mqtt://192.168.60.106:1883;
  *                   ActionSource.actions then sends an ActionEvent per user action on
  *                   ddsr/rpc/zigbee/<ieee>/actions. Unset: no messaging, actions only as lastAction.
+ *   DDSR_TOKEN_URI …  in the portal: the token of the application's own client, see portal.ts
  */
 import { createServer } from 'node:http';
 import { join } from 'node:path';
@@ -46,13 +47,15 @@ import { Driver, readBackup } from './driver.ts';
 import { Interview } from './interview.ts';
 import { Delegate } from './delegate.ts';
 import { DdsrRegistration } from './ddsr.ts';
+import { Bearer, fetchWithBearer, portalFromEnv } from './portal.ts';
 import { Broadcasts } from './messaging.ts';
 import { networkInterfaces } from 'node:os';
 import { loadDevices, loadModels, storeDevice, type DeviceRecord } from './model.ts';
 import { TagStore, tagPaths } from './tags.ts';
 
 const root = new URL('../..', import.meta.url).pathname;
-const env = (key: string, fallback: string): string => process.env[key] ?? fallback;
+// an empty value (a setting left empty in the portal) counts as unset
+const env = (key: string, fallback: string): string => process.env[key] || fallback;
 const modelDir = env('MODEL_DIR', join(root, 'model'));
 const z2mData = env('Z2M_DATA', '/z2m');
 
@@ -285,12 +288,15 @@ let publishing: Promise<void> = Promise.resolve();
 let retryTimer: ReturnType<typeof setTimeout> | undefined;
 let registration: DdsrRegistration | null = null;
 if (process.env.DDSR_BROKER) {
+  const access = portalFromEnv();
   const ip = Object.values(networkInterfaces()).flat().find((a) => a && a.family === 'IPv4' && !a.internal)?.address ?? 'localhost';
   registration = new DdsrRegistration(models.zigbee, {
     broker: process.env.DDSR_BROKER, advertisedHost: env('DDSR_ADVERTISE', `http://${ip}:${port}`),
-    provider: 'zigbee-runtime', requestor: 'zigbee-runtime', mqtt: process.env.DDSR_MQTT || undefined,
+    provider: access?.clientId ?? 'zigbee-runtime', requestor: access?.clientId ?? 'zigbee-runtime', mqtt: process.env.DDSR_MQTT || undefined,
     payloadModel: readFileSync(join(modelDir, 'zigbee.ecore'), 'utf8'),
+    bearer: new Bearer(access), issuer: access?.issuer, audience: access?.audience,
   });
+  if (access) console.log(`DDSR: registering as client ${access.clientId} at ${process.env.DDSR_BROKER}`);
   publishDdsr();
 }
 
@@ -319,7 +325,7 @@ async function tagStatus(device: DeviceRecord): Promise<Record<string, unknown>>
   const contract = registration.contractsOf(device)[0];
   if (!contract) return { ieee: device.ieee, asked, broker: true, carried: [], requested: [] };
   const key = `${registration.providerName(`zigbee:${device.ieee}`)}/${contract}`;
-  const read = (path: string) => fetch(`${broker}${path}`, { signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  const read = (path: string) => fetchWithBearer(registration!.bearer, `${broker}${path}`, { signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
   const [of, requests] = await Promise.all([read(`/tags/of?kind=implementation&key=${encodeURIComponent(key)}`), read('/tags/requests')]);
   const carried = [...of.matchAll(/<tags\b[^>]*?\bpath="([^"]*)"[^>]*>/g)].map((m) => ({
     path: m[1], origin: /\borigin="([^"]*)"/.exec(m[0])?.[1] ?? 'SOURCE',

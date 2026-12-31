@@ -29,6 +29,7 @@ import {
 } from '@emfts/core';
 import { DDSRPackage, type MessagingFlavor } from '@ddsr/model';
 import type { DeviceRecord } from './model.ts';
+import { Bearer, fetchWithBearer } from './portal.ts';
 
 const VERSION = '1.0.0';
 
@@ -39,6 +40,11 @@ export interface DdsrOptions {
   requestor: string;
   mqtt?: string;             // MQTT broker for BROADCAST operations, e.g. mqtt://192.168.60.106:1883
   payloadModel?: string;     // Ecore text of zigbee.ecore, handed to the broker (PUT /models) and pinned in every contract
+  /** Tokens for the broker (the portal's registry); none at a broker without sign-in. */
+  bearer?: Bearer;
+  /** Callers need a token of this issuer (and audience): a BearerTokenScheme on every REST flavor. */
+  issuer?: string;
+  audience?: string;
 }
 
 /** Source annotation on an EOperation; detail "delivery" = a literal of services Delivery. */
@@ -48,6 +54,8 @@ export class DdsrRegistration {
   private readonly services: EPackage;
   private readonly zigbee: EPackage;
   private readonly options: DdsrOptions;
+  /** Tokens for the broker; also for reading its tags (main.ts). */
+  readonly bearer: Bearer;
   private readonly resourceSet = new EResourceSetImpl();
   private published: string[] = [];
   /** Fingerprint the broker gave the payload model; undefined when it takes no models. */
@@ -59,6 +67,7 @@ export class DdsrRegistration {
     this.services = DDSRPackage.eINSTANCE as unknown as EPackage;
     this.zigbee = zigbee;
     this.options = options;
+    this.bearer = options.bearer ?? new Bearer(undefined);
   }
 
   private create(className: string, values: Record<string, unknown>): EObject {
@@ -140,7 +149,7 @@ export class DdsrRegistration {
   }
 
   private async post(path: string, body: string): Promise<string> {
-    const response = await fetch(this.options.broker + path, {
+    const response = await fetchWithBearer(this.bearer, this.options.broker + path, {
       method: 'POST', body, headers: { 'content-type': 'application/xml', 'x-ddsr-requestor': this.options.requestor },
     });
     const text = await response.text();
@@ -166,7 +175,9 @@ export class DdsrRegistration {
         consumes: ['application/json'], produces: ['application/json'],
       });
     });
-    const flavors = [this.create('RestFlavor', { name: 'rest', kind: 'REST', host: this.options.advertisedHost, basePath, operationFlavors })];
+    const flavors = [this.create('RestFlavor', {
+      name: 'rest', kind: 'REST', host: this.options.advertisedHost, basePath, operationFlavors, securitySchemes: this.securitySchemes(),
+    })];
     const broadcasts = operations.filter(({ op }) => this.isBroadcast(op));
     if (broadcasts.length && this.options.mqtt) {
       // Topic of an operation: <channel>/<operation>, e.g. ddsr/rpc/zigbee/0x4c5b.../actions
@@ -189,6 +200,14 @@ export class DdsrRegistration {
     });
     const provider = this.create('ServiceProvider', { name: this.providerName(id), version: VERSION, implementations: [implementation] });
     return this.serialise([provider, ...interfaces]);
+  }
+
+  /** Behind the portal's gateway: callers bring a token of its sign-in, for this application. */
+  private securitySchemes(): EObject[] | undefined {
+    if (!this.options.issuer) return undefined;
+    return [this.create('BearerTokenScheme', {
+      name: 'portal', issuer: this.options.issuer, audiences: this.options.audience ? [this.options.audience] : undefined,
+    })];
   }
 
   /** The ServiceProvider name of an implementation id; with a contract name the key of the implementation at the tag service. */
@@ -244,7 +263,7 @@ export class DdsrRegistration {
 
   /** PUT /models: the broker keeps the Ecore and answers its fingerprint; undefined when it takes no models. */
   private async handInModel(ecore: string): Promise<string | undefined> {
-    const response = await fetch(`${this.options.broker}/models`, {
+    const response = await fetchWithBearer(this.bearer, `${this.options.broker}/models`, {
       method: 'PUT', body: ecore, headers: { 'content-type': 'application/xml', accept: 'text/plain' },
     });
     if (response.status === 404 || response.status === 405) return undefined;
