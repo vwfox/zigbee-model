@@ -111,7 +111,7 @@ after start and withdraws on shutdown; it retries every 30 s until the broker an
 
 ## In the portal
 
-`build-image.sh [--push]` builds `ghcr.io/vwfox/zigbee-model:<version>` for amd64 and arm64 on the
+`build-image.sh [--push]` builds `ghcr.io/vwfox/zigbee-bridge:<version>` for amd64 and arm64 on the
 Zigbee2MQTT image (zigbee-herdsman, serialport); the runtime's own packages (`container/package.json`)
 are pure JavaScript and installed on the build machine. The package is `apps/zigbee/zigbee.xmi` in
 vwfox/portal-catalog: the stick as `hostAccess` (setting `serialPort`), the data in the volume

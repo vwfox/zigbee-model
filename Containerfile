@@ -1,4 +1,4 @@
-# The Zigbee runtime as an image (ghcr.io/vwfox/zigbee-model), built by build-image.sh for amd64
+# The Zigbee runtime as an image (ghcr.io/vwfox/zigbee-bridge), built by build-image.sh for amd64
 # and arm64. The runtime drives the coordinator itself through zigbee-herdsman (as a driver only);
 # Zigbee2MQTT does not run. The base is the Zigbee2MQTT image for its zigbee-herdsman and
 # serialport, native and built for every platform (HERDSMAN=/app/node_modules/zigbee-herdsman).

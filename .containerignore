@@ -6,3 +6,5 @@ container
 *.log
 *.bak*
 .git
+**/*.bak*
+**/*.log

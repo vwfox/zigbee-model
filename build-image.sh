@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# build-image.sh [--push]: builds ghcr.io/vwfox/<name>:<version> (name and version from
-# package.json) for amd64 and arm64, checks the architecture of both images and, with --push,
+# build-image.sh [--push]: builds ghcr.io/vwfox/zigbee-bridge:<version> (version from package.json) for amd64 and arm64, checks the architecture of both images and, with --push,
 # pushes the multi-arch index. Single stage on purpose: podman took the layers of one platform
 # for the other with a stage FROM --platform=$BUILDPLATFORM.
 set -euo pipefail
 cd "$(dirname "$0")"
-name=$(node -p "require('./package.json').name")
+# the image is named for what it is, a bridge (or controller), not after the repository
+name=zigbee-bridge
 version=$(node -p "require('./package.json').version")
 image=ghcr.io/vwfox/$name:$version
 # the runtime's own packages, pure JavaScript, for every platform alike (see Containerfile)
